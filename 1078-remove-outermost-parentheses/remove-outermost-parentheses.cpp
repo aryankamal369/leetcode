@@ -1,21 +1,21 @@
 class Solution {
 public:
     string removeOuterParentheses(string s) {
-        string ans;
         int count = 0;
-
-        for (char c : s) {
-            if (c == '(') {
-                if (count > 0)
-                    ans += c;
+        string ans;
+        for(char ch:s){
+            if(ch=='('){
+                if(count!=0){
+                    ans += ch;
+                }
                 count++;
-            } else {
+            }else{
                 count--;
-                if (count > 0)
-                    ans += c;
+                if(count!=0){
+                    ans += ch;
+                }
             }
         }
-
         return ans;
     }
 };
