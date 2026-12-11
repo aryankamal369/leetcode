@@ -1,16 +1,12 @@
 class Solution {
 public:
     vector<int> replaceElements(vector<int>& arr) {
-        int maxRight = -1;
-        vector<int>ans;
-        ans.push_back(maxRight);
-        for(int i=arr.size()-1; i>0; i--){
-            if(arr[i]>maxRight){
-                maxRight = arr[i];
-            }
-            ans.push_back(maxRight);
+        int n = arr.size();
+        int maxi = -1;
+        for(int i=n-1; i>=0; i--){
+            swap(maxi, arr[i]);
+            maxi = max(maxi, arr[i]);
         }
-        reverse(ans.begin(), ans.end());
-        return ans;
+        return arr;
     }
 };
